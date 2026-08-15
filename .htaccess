@@ -1,0 +1,7 @@
+# Bật rewrite cho PHP MVC
+RewriteEngine On
+
+# Chuyển hướng tất cả request (trừ file/thư mục có thật) vào index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
